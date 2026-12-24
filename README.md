@@ -1,6 +1,16 @@
 # Student registration
 
-Next.js (App Router, JavaScript), Tailwind CSS, MySQL 8 (InnoDB) and Auth.js.
+A university department needs to register students each year and organize them by
+academic year, program, level and study group. This application centralizes student
+records, tracks the status of each registration and produces confirmations and group
+lists, with separate access for students, registration officers and administrators.
+
+Built with Next.js (App Router, JavaScript), Tailwind CSS, MySQL (InnoDB) and Auth.js.
+
+## Requirements
+
+- Node.js 20.9 or later
+- MySQL 8.0.16 or later
 
 ## Setup
 
@@ -10,6 +20,20 @@ Next.js (App Router, JavaScript), Tailwind CSS, MySQL 8 (InnoDB) and Auth.js.
    Generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 4. Test accounts: `node --env-file=.env.local scripts/seed.mjs` (passwords are shown once).
 5. `npm run dev`, then open http://localhost:3000.
+
+## Demo
+
+1. As **administrator**, add a program, a study level, an academic year and a study group.
+2. Add a student with an account password.
+3. Sign in as that **student** and submit a registration.
+4. As **officer**, validate it and assign the group.
+5. As the student, open and print the confirmation.
+6. As officer, filter by group and open the printable list.
+
+## Design documentation
+
+The MERISE analysis (MCD, MLD, MPD and MCT), with its assumptions, is in the document
+"Student Registration: MCD, MLD and MPD", submitted with this project.
 
 ## Roles
 
