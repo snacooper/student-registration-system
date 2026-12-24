@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Student registration
 
-## Getting Started
+Next.js (App Router, JavaScript), Tailwind CSS, MySQL 8 (InnoDB) and Auth.js.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Database (new installations only): run `database/schema.sql` in MySQL Workbench or the `mysql` client.
+2. `npm install`
+3. Copy `.env.example` to `.env.local`. Set `DB_PASSWORD` and `AUTH_SECRET`.
+   Generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+4. Test accounts: `node --env-file=.env.local scripts/seed.mjs` (passwords are shown once).
+5. `npm run dev`, then open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Roles
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Role | Can do |
+|---|---|
+| Student | See own information and registrations, submit a request, print a confirmation |
+| Registration officer | Record, search, validate, reject, cancel, assign groups, print lists |
+| Administrator | Everything an officer does, plus students, programs, levels, years and groups |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+- `src/lib/db.js`: connection pool (server only)
+- `src/auth.js`, `src/proxy.js`, `src/lib/session.js`: login and role checks
+- `src/app/registrations/actions.js`, `src/app/admin/actions.js`: all changes to data
 
-To learn more about Next.js, take a look at the following resources:
+## How rules are enforced
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Database: one active registration per student, year and program; group matches the
+  registration; group capacity; verifier role; allowed status changes; year dates.
+- Server: every page and action checks the role stored in the database; input is validated;
+  queries are parameterized.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Limitations
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No limit on repeated failed logins.
+- A password reset does not end sessions already open (they expire after 8 hours).
+- No registration opening or closing dates, no CSV export, no document checklist.
+- No screen for creating officer or administrator accounts.
