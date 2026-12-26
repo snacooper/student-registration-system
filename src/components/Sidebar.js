@@ -14,11 +14,10 @@ const NAV = {
   officer: [
     ["/officer", "Overview"],
     ["/officer/registrations", "Registrations"],
+    ["/officer/students", "Students"],
   ],
   admin: [
     ["/admin", "Overview"],
-    ["/officer/registrations", "Registrations"],
-    ["/admin/students", "Students"],
     ["/admin/programs", "Programs"],
     ["/admin/levels", "Study levels"],
     ["/admin/years", "Academic years"],

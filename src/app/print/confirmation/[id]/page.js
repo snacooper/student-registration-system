@@ -4,7 +4,7 @@ import { getRegistration } from "@/lib/registrations";
 import { requireRole } from "@/lib/session";
 
 export default async function Page({ params }) {
-  const user = await requireRole("student", "officer", "admin");
+  const user = await requireRole("student", "officer");
   const r = await getRegistration((await params).id, user);
   if (!r || r.status !== "validated") notFound();
   return (

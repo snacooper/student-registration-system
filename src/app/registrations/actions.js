@@ -42,7 +42,7 @@ export async function submitRegistration(formData) {
 }
 
 export async function recordRegistration(formData) {
-  await requireRole("officer", "admin");
+  await requireRole("officer");
   return run("Registration recorded.", async () => {
     const number = String(formData.get("registration_number") ?? "").trim();
     const [student] = await query("SELECT student_id FROM student WHERE registration_number = ?", [number]);
@@ -59,7 +59,7 @@ async function change(sql, values) {
 }
 
 export async function decideRegistration(id, status) {
-  const user = await requireRole("officer", "admin");
+  const user = await requireRole("officer");
   return run(status === "validated" ? "Registration validated." : "Registration rejected.", async () => {
     if (!["validated", "rejected"].includes(status)) throw new FormError("Unknown decision.");
     await change(
@@ -70,7 +70,7 @@ export async function decideRegistration(id, status) {
 }
 
 export async function cancelRegistration(id) {
-  await requireRole("officer", "admin");
+  await requireRole("officer");
   return run("Registration cancelled.", () =>
     // Releases the seat; the previous verifier is kept
     change(
@@ -81,7 +81,7 @@ export async function cancelRegistration(id) {
 }
 
 export async function assignGroup(id, formData) {
-  await requireRole("officer", "admin");
+  await requireRole("officer");
   return run("Group updated.", async () => {
     const v = readFields(formData, [{ name: "group_id", label: "Group", type: "select", optional: true }]);
     await change("UPDATE registration SET group_id = ? WHERE registration_id = ? AND status = 'validated'", [

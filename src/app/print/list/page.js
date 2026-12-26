@@ -4,7 +4,7 @@ import { findRegistrations, getOptions, readFilters } from "@/lib/registrations"
 import { requireRole } from "@/lib/session";
 
 export default async function Page({ searchParams }) {
-  await requireRole("officer", "admin");
+  await requireRole("officer");
   const filters = readFilters(await searchParams);
   const [rows, options] = await Promise.all([findRegistrations(filters), getOptions()]);
   const name = (list, value) => list.find((o) => String(o.value) === value)?.label;

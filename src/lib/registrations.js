@@ -48,9 +48,9 @@ export async function findRegistrations(filters, limit) {
   );
 }
 
-// A student can only ever load their own registrations
+// Officers load any registration, students only their own, every other role none
 export async function getRegistration(id, user) {
-  if (!isId(id)) return null;
+  if (!isId(id) || !["student", "officer"].includes(user.role)) return null;
   const own = user.role === "student";
   const [row] = await query(
     `${SELECT} WHERE r.registration_id = ?${own ? " AND s.user_id = ?" : ""}`,

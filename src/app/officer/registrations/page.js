@@ -9,7 +9,7 @@ import { requireRole } from "@/lib/session";
 const control = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
 
 export default async function Page({ searchParams }) {
-  await requireRole("officer", "admin");
+  await requireRole("officer");
   const filters = readFilters(await searchParams);
   const [rows, options] = await Promise.all([findRegistrations(filters, 201), getOptions()]);
   const selects = [
