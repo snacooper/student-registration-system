@@ -9,7 +9,7 @@ import { getRegistration } from "@/lib/registrations";
 import { requireRole } from "@/lib/session";
 
 export default async function Page({ params }) {
-  const user = await requireRole("officer", "admin");
+  const user = await requireRole("officer");
   const r = await getRegistration((await params).id, user);
   if (!r) notFound();
   const id = r.registration_id;

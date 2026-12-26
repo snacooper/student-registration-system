@@ -55,7 +55,7 @@ export function errorMessage(error) {
     return "The group does not match this program, level and year.";
   }
   if (error.code === "ER_NO_REFERENCED_ROW_2") return "A selected item no longer exists. Reload the page.";
-  if (error.code === "ER_CHECK_CONSTRAINT_VIOLATED") {
+  if (error.code === "ER_CHECK_CONSTRAINT_VIOLATED" || error.errno === 4025) {
     if (text.includes("chk_occupancy")) return "Not enough seats: a group cannot hold more students than its capacity.";
     if (text.includes("chk_year_dates")) return "The end date must be after the start date.";
     if (text.includes("chk_capacity")) return "Capacity must be positive.";
