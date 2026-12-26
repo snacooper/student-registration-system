@@ -1,6 +1,6 @@
--- Student administrative registration: MySQL 8.4 LTS, InnoDB
+-- Student administrative registration: MySQL 8 and MariaDB (XAMPP), InnoDB
 -- Run once on a new server/schema with the mysql client or MySQL Workbench (uses DELIMITER).
-CREATE DATABASE student_registration CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE student_registration CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE student_registration;
 
 CREATE TABLE app_user (
@@ -128,9 +128,9 @@ BEGIN
 
   IF NEW.verified_by IS NOT NULL AND NOT (NEW.verified_by <=> OLD.verified_by) THEN
     SELECT role INTO v_role FROM app_user
-      WHERE user_id = NEW.verified_by FOR SHARE;
-    IF v_role IS NULL OR v_role NOT IN ('officer','admin') THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Verifier must be officer or admin';
+      WHERE user_id = NEW.verified_by LOCK IN SHARE MODE;
+    IF v_role IS NULL OR v_role <> 'officer' THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Verifier must be a registration officer';
     END IF;
   END IF;
 
